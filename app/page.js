@@ -71,6 +71,10 @@ async function PublishedContentsStat() {
 }
 
 export default function Home() {
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("Erro proposital na home para validar o CI");
+  }
+
   return (
     <>
       <ConfettiEffect />
