@@ -16,8 +16,4 @@ describe("GET /api/v1/status", () => {
     expect(responseBody.dependencies.database.max_connections).toEqual(100);
     expect(responseBody.dependencies.database.opened_connections).toEqual(1);
   });
-
-  test("deve validar plugin do Vitest no ESLint com teste sem expect", async () => {
-    await fetch(`${baseUrl}/api/v1/status`);
-  });
 });
