@@ -27,5 +27,8 @@ jobs:
       - name: Instalar dependências
         run: npm ci
 
+      - name: Subir serviços locais (PostgreSQL)
+        run: docker compose -f infra/compose.yaml up -d --wait
+
       - name: Executar build e testes com Vitest
         run: npm test
