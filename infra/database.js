@@ -1,6 +1,27 @@
 import { Client } from "pg";
 
-function getSSLValues() {
+function getHost(databaseUrl) {
+  if (!databaseUrl) {
+    return process.env.POSTGRES_HOST;
+  }
+
+  try {
+    return new URL(databaseUrl).hostname;
+  } catch {
+    return process.env.POSTGRES_HOST;
+  }
+}
+
+function isLocalHost(host) {
+  return (
+    host === "localhost" ||
+    host === "127.0.0.1" ||
+    host === "::1" ||
+    host === "[::1]"
+  );
+}
+
+function getSSLValues(databaseUrl) {
   if (process.env.POSTGRES_CA) {
     return {
       ca: process.env.POSTGRES_CA,
@@ -15,14 +36,22 @@ function getSSLValues() {
     return false;
   }
 
-  const host = process.env.POSTGRES_HOST;
-  const isLocalHost = host === "localhost" || host === "127.0.0.1";
+  const host = getHost(databaseUrl);
 
-  return process.env.NODE_ENV === "production" && !isLocalHost;
+  return process.env.NODE_ENV === "production" && !isLocalHost(host);
 }
 
-async function getNewClient() {
-  const client = new Client({
+function getClientConfig() {
+  const databaseUrl = process.env.DATABASE_URL?.trim();
+
+  if (databaseUrl) {
+    return {
+      connectionString: databaseUrl,
+      ssl: getSSLValues(databaseUrl),
+    };
+  }
+
+  return {
     host: process.env.POSTGRES_HOST,
     port: process.env.POSTGRES_PORT
       ? Number(process.env.POSTGRES_PORT)
@@ -31,7 +60,11 @@ async function getNewClient() {
     database: process.env.POSTGRES_DB,
     password: process.env.POSTGRES_PASSWORD,
     ssl: getSSLValues(),
-  });
+  };
+}
+
+async function getNewClient() {
+  const client = new Client(getClientConfig());
 
   await client.connect();
   return client;
