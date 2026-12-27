@@ -41,3 +41,10 @@ npm run services:down # Para e remove os containers dos serviços locais
 
 - **Obrigatoriedade de testes E2E por rota:** toda rota da aplicação (páginas e endpoints de API) deve possuir um teste E2E em `tests/` que acesse o servidor Next.js real e um banco de dados PostgreSQL real — não utilizar mocks para o servidor nem para o banco de dados.
 - Antes de rodar `npm test` localmente, garanta que o banco local esteja em execução (`npm run services:up`).
+
+## Fluxo de Trabalho Git (GitHub Flow)
+
+- **Siga o GitHub Flow:** nunca faça commits diretamente na branch `main`. Todo trabalho deve ser desenvolvido em uma branch dedicada e integrado à `main` por meio de Pull Request (PR).
+- **Parta sempre da `main` atualizada:** antes de criar uma nova branch, certifique-se de estar na `main` sincronizada com o remoto (`git checkout main && git pull --ff-only origin main`).
+- **Integre via Pull Request:** envie a branch para o repositório remoto e abra um PR direcionado à `main` para revisão e validação antes do merge.
+- **Limpeza após o merge:** após o merge do PR, volte para a `main`, atualize-a e apague tanto a branch remota quanto a branch local utilizada.
