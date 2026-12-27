@@ -1,6 +1,9 @@
-import { describe, expect, inject, test } from "vitest";
+import { describe, expect, inject, test, vi } from "vitest";
 
 const baseUrl = inject("baseUrl");
+const unusedVariable = "variavel-nao-usada";
+
+vi.mock("pg");
 
 describe("Rotas da aplicação", () => {
   test('GET / deve retornar status 200 e exibir "Em construção"', async () => {
@@ -15,5 +18,11 @@ describe("Rotas da aplicação", () => {
     const response = await fetch(`${baseUrl}/endereco-que-nao-existe`);
 
     expect(response.status).toBe(404);
+  });
+
+  test("teste com expect que nunca é executado", () => {
+    for (const item of []) {
+      expect(item).toBeDefined();
+    }
   });
 });
